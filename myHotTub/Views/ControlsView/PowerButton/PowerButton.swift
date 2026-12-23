@@ -18,7 +18,7 @@ struct PowerButton: View {
 	
     var body: some View {
 		Button {
-			contentManager.sendCommand(webSocketTask: contentManager.webSocketTask, cmd: "togglePump", value: pumpState.toggle)
+			contentManager.sendCommandV1(webSocketTask: contentManager.webSocketTask, cmd: "togglePump", value: pumpState.toggle)
 		} label: {
 			Image(systemName: pumpState.icon)
 				.foregroundStyle(pumpState.color)

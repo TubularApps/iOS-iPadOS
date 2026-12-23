@@ -14,7 +14,7 @@ struct ContentView: View {
 				.tabItem {Label("Settings", systemImage: "gear")}
 		}
 		.onAppear {
-			contentManager.establishConnection()
+			contentManager.establishWebSocketConnectionV2()
 		}
 		.dynamicTypeSize(...DynamicTypeSize.xLarge)
 	}

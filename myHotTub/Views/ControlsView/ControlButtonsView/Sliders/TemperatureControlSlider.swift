@@ -47,7 +47,7 @@ struct TemperatureControlSlider: View {
 		}
 		.onSliderDragEnded {
 			let newTarget = Int(sliderValue)
-			contentManager.sendCommand(
+			contentManager.sendCommandV1(
 				webSocketTask: contentManager.webSocketTask,
 				cmd: "setTarget",
 				value: newTarget

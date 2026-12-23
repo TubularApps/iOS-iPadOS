@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 struct AddScheduleView: View {
@@ -122,7 +121,7 @@ struct AddScheduleView: View {
 							HStack {
 								Text("Items:")
 								Spacer()
-								Text(itemsPreview)
+								itemsPreviewText
 									.foregroundColor(.secondary)
 							}
 						}
@@ -141,6 +140,7 @@ struct AddScheduleView: View {
 				ToolbarItem(placement: .confirmationAction) {
 					Button("Add") {
 						addSchedule()
+						print("Adding")
 					}
 					.disabled(scheduleManager.isSaving || !isValidSchedule || !hasAnyItemEnabled || conflictError != nil)
 				}
@@ -164,22 +164,14 @@ struct AddScheduleView: View {
 		return "\(formatter.string(from: startTime)) - \(formatter.string(from: endTime))"
 	}
 	
-	private var itemsPreview: String {
-		var items: [String] = []
-		
+	private var itemsPreviewText: Text {
 		if heaterEnabled {
-			items.append("Heater ON")
-			items.append("Filter ON (auto)")
-			items.append("Target: \(targetTemperature)°C")
+			return Text("Heater ON, Filter ON (auto), Target: \(targetTemperature)°C")
 		} else if filterEnabled {
-			items.append("Filter ON")
+			return Text("Filter ON")
+		} else {
+			return Text("None selected")
 		}
-		
-		if items.isEmpty {
-			return "None selected"
-		}
-		
-		return items.joined(separator: ", ")
 	}
 	
 	private func checkForConflicts() {
@@ -230,6 +222,10 @@ struct AddScheduleView: View {
 			if success {
 				await scheduleManager.fetchData() // Refresh to show new schedule
 				showingSuccessAlert = true
+			}
+			
+			if !success {
+				print("Failed")
 			}
 		}
 	}

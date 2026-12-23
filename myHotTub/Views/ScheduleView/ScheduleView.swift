@@ -122,17 +122,8 @@ struct ScheduleView: View {
 				}
 			}
 			.navigationTitle("Schedule")
+			.toolbarTitleDisplayMode(.inlineLarge)
 			.toolbar {
-//				ToolbarItem(placement: .cancellationAction) {
-//					Button {
-//						dismiss()
-//					} label: {
-//						Image(systemName: "xmark")
-//							.fontWeight(.medium)
-//							.foregroundColor(.blue)
-//					}
-//				}
-				
 				ToolbarItem {
 					Button {
 						scheduleManager.refresh()
@@ -173,7 +164,7 @@ struct ScheduleView: View {
 				}
 			}
 		} message: {
-			Text("This will delete all legacy schedules. Schedules created by myHotTub will remain intact. This action cannot be undone.")
+			Text("This will delete all legacy schedules. Schedules created by Tubular will remain intact. This action cannot be undone.")
 		}
 		.task {
 			await scheduleManager.fetchData()
@@ -208,7 +199,7 @@ struct LegacyWarningBanner: View {
 					Text("Legacy Schedules Detected")
 						.fontWeight(.semibold)
 					
-					Text("Legacy schedules created outside of myHotTub were found. These schedules must be removed before you can create schedules using myHotTub.")
+					Text("Legacy schedules created outside of Tubular were found. These schedules must be removed before you can create schedules using Tubular.")
 						.font(.caption)
 						.foregroundColor(.secondary)
 				}

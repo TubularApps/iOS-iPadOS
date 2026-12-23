@@ -67,7 +67,7 @@ struct TemperatureControlSheet: View {
 				.foregroundColor(.white)
 				
 				HStack {
-					Text("\(heaterState.description)")
+					heaterStateDescriptionText
 				}
 				.font(.largeTitle)
 				.foregroundColor(.white)
@@ -75,7 +75,7 @@ struct TemperatureControlSheet: View {
 				TemperatureControlSlider()
 				
 				Button {
-					contentManager.sendCommand(webSocketTask: contentManager.webSocketTask, cmd: "toggleHeater", value: heaterButtonState.toggle)
+					contentManager.sendCommandV1(webSocketTask: contentManager.webSocketTask, cmd: "toggleHeater", value: heaterButtonState.toggle)
 				} label: {
 					Image(systemName: heaterButtonState.icon)
 						.font(.custom("System", size: 70, relativeTo: .title))
@@ -84,7 +84,7 @@ struct TemperatureControlSheet: View {
 				
 				Spacer()
 				
-				Text("Ready In: \(heaterState.ready)")
+				readyInText
 					.foregroundColor(.white)
 					.multilineTextAlignment(.center)
 					.frame(maxWidth: .infinity, alignment: .center)
@@ -118,6 +118,54 @@ struct TemperatureControlSheet: View {
 			)
 		}
     }
+	
+	@ViewBuilder
+	private var heaterStateDescriptionText: some View {
+		if !contentManager.connectionMonitor.isConnected {
+			Text("--")
+		} else {
+			switch (contentManager.states.pwr, contentManager.states.flt, contentManager.states.grn, contentManager.states.red) {
+			case (0, _, _, _):
+				Text("OFF")
+			case (1, 0, _, _):
+				Text("Filter Off")
+			case (1, 1, 0, 0):
+				Text("Filter On")
+			case (1, 1, 1, 0):
+				Text("Heating - Inactive")
+			case (1, 1, 0, 1):
+				Text("Heating - Active")
+			default:
+				Text("---")
+			}
+		}
+	}
+	
+	@ViewBuilder
+	private var readyInText: some View {
+		if !contentManager.connectionMonitor.isConnected {
+			Text("Ready In: Not Connected")
+		} else {
+			switch (contentManager.states.pwr, contentManager.states.flt, contentManager.states.grn, contentManager.states.red) {
+			case (0, _, _, _):
+				Text("Ready In: Enable heater to view the estimate")
+			case (1, 0, _, _):
+				Text("Ready In: Enable heater to view the estimate")
+			case (1, 1, 0, 0):
+				if contentManager.states.tmp < contentManager.states.tgt {
+					Text("Ready In: Enable heater to view the estimate")
+				} else {
+					Text("Ready In: Now")
+				}
+			case (1, 1, 1, 0):
+				Text("Ready In: Now")
+			case (1, 1, 0, 1):
+				Text("Ready In: \(contentManager.times.t2r)")
+			default:
+				Text("Ready In: Unknown")
+			}
+		}
+	}
 }
 
 #Preview {

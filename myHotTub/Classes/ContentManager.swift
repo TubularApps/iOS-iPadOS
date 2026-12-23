@@ -87,71 +87,130 @@ class ContentManager {
 	}
 	
 	var webSocketTask: URLSessionWebSocketTask?
+	private var isManuallyReconnecting = false
 	
-	// This function establishes WebSocket connectivity with the ESP8266 module.
-	func establishConnection() {
-		// Prevents establishConnection() from attempting to establish a new connection if a connection is already established or if a connection attempt is in progress.
-		guard !self.connectionMonitor.isConnected else {
-			return
-		}
-		
-		// Closes any existing connections (should they be found) before establishing a new connection.
-		webSocketTask?.cancel(with: .goingAway, reason: nil)
-		
-		// Constructs the URL used to connect to the ESP8266 module.
-		let moduleUrl = URL(string: "\(connectionManager.configuration.defaultModuleUrl)")!
-		
-		// Constructs the header information required to connect to the ESP8266 module successfully.
-		var request = URLRequest(url: moduleUrl)
-		request.setValue("arduino", forHTTPHeaderField: "Sec-WebSocket-Protocol")
-		request.timeoutInterval = 3.0
-		
-		// Establishes the connection to the ESP8266 module.
-		webSocketTask = URLSession.shared.webSocketTask(with: request)
-		webSocketTask?.resume()
-		
-		// Call the receiveContent() function.
-		receiveContent()
-	}
-	
-	// This function enables the user to pull down to refresh data on the ControlsView().
-	func refreshConnection() {
-		// Prevents calling establishConnection() if a connection is already established.
+	//MARK: Establish WebSocket Connection - V2 DRAFT
+	func establishWebSocketConnectionV2() {
+		// Prevent establishing a new WebSocket Connection is a connection has already been established.
 		guard !connectionMonitor.isConnected else {
 			return
 		}
 		
-		// Call function establishConnection().
-		establishConnection()
+		// Close any existing WebSocket Connection before establishing a new connection.
+		webSocketTask?.cancel(with: .goingAway, reason: nil)
+		webSocketTask = nil
+		
+		// Construct the WebSocket URL to connect to the module.
+		guard let moduleURL = URL(string: connectionManager.configuration.defaultModuleUrl) else {
+			print("ERROR: Invalid WebSocket URL - \(connectionManager.configuration.defaultModuleUrl)")
+			return
+		}
+		
+		print(connectionManager.configuration.defaultModuleUrl)
+		
+		// Configure the WebSocket Connection request.
+		var request = URLRequest(url: moduleURL)
+		request.setValue("arduino", forHTTPHeaderField: "Sec-WebSocket-Protocol")
+		request.timeoutInterval = 3.0
+		
+		// Establish the WebSocket Connection with the module.
+		webSocketTask = URLSession.shared.webSocketTask(with: request)
+		webSocketTask?.resume()
+		
+		// Begin receiving content from the module.
+		receiveModuleContentV2()
 	}
 	
-	// This function receives messages from the WebSocket server on the ESP8266 module and assigns them to the appropriate variable in ContentManager().
-	func receiveContent() {
-		// Start receiving content from the WebSocket server on the ESP8266 module.
-		webSocketTask?.receive() { [weak self] contentReceived in
-			guard let self = self else {
-				return
+	// MARK: Force Reconnection - V2 Draft
+	// Forces a reconnection to refresh the data from the module.
+	// This disconnects ant existing connection and established a new connection.
+	// Used externally by the user when pulling down to refresh.
+	func forceReconnectionV2() async {
+		// Set flag to prevent auto-reconnect from interfering
+		isManuallyReconnecting = true
+		
+		// Always attempt to disconnect first, even if not connected.
+		webSocketTask?.cancel(with: .goingAway, reason: nil)
+		webSocketTask = nil
+		connectionMonitor.isConnected = false
+		
+		// Reset connection attempts for fresh start
+		connectionMonitor.connectionAttempt = 0
+		
+		// Small delay to allow the cancellation to complete
+		try? await Task.sleep(for: .milliseconds(100))
+		
+		// Establish a new connection
+		establishWebSocketConnectionV2()
+		
+		let startTime = Date()
+		while !connectionMonitor.isConnected {
+			if Date().timeIntervalSince(startTime) > 1.0 {
+				print("ERROR: Connection timed out after 1 second.")
+				break
 			}
-			
-			Task { @MainActor in
-				switch contentReceived {
-				case .success(let receivedContent):
-					connectionMonitor.isConnected       = true
-					connectionMonitor.connectionAttempt = 0
-					switch receivedContent {
-					case .data:
-						break
+			try? await Task.sleep(for: .milliseconds(100))
+		}
+		
+		// Clear flag
+		isManuallyReconnecting = false
+	}
+	
+	// MARK: Attempt Reconnection - V2 Draft
+	// Attempts to reconnect only if not currently connected.
+	// Used internally for automatic reconnections after a connection failure.
+	func attemptReconnectionV2() {
+		// Only reconnect if not currently connected.
+		guard !connectionMonitor.isConnected else {
+			return
+		}
+		
+		// Stop automatic reconnection after maximum retry attempts
+		guard connectionMonitor.connectionAttempt < 3 else {
+			print("WARNING: Maximum reconnection attempts reached. User intervention is required.")
+			return
+		}
+		
+		// Establish a new connection
+		establishWebSocketConnectionV2()
+	}
+	
+	//MARK: Receive Module Content - V2 DRAFT
+	private func receiveModuleContentV2() {
+		// Begin receiving content from the module.
+		webSocketTask?.receive { [weak self] result in
+			Task { @MainActor [weak self] in
+				guard let self else {
+					return
+				}
+				
+				switch result {
+				case .success(let message):
+					self.connectionMonitor.isConnected       = true
+					self.connectionMonitor.connectionAttempt = 0
+					
+					switch message {
 					case .string(let receivedString):
 						self.parseReceivedContent(receivedString)
+					case .data:
+						break
 					@unknown default:
 						break
 					}
-					// Ensures that content is continually received when connected.
-					self.receiveContent()
-				case .failure:
-					connectionMonitor.isConnected = false
-					connectionMonitor.connectionAttempt += 1
-					self.refreshConnection()
+					
+					self.receiveModuleContentV2()
+					
+				case .failure(let error):
+					
+					// Do not attempt to auto-reconnect if we are manually reconnecting.
+					guard !self.isManuallyReconnecting else {
+						return
+					}
+					
+					print("ERROR: WebSocket receive content error: \(error.localizedDescription)")
+					self.connectionMonitor.isConnected = false
+					self.connectionMonitor.connectionAttempt += 1
+					self.attemptReconnectionV2()
 				}
 			}
 		}
@@ -463,7 +522,7 @@ class ContentManager {
 		}
 	}
 	
-	func sendCommand(
+	func sendCommandV1(
 		webSocketTask: URLSessionWebSocketTask?,
 		cmd: String,
 		value: Any = 0
@@ -530,6 +589,83 @@ class ContentManager {
 			}
 		} catch {
 			print("JSON encoding error: \(error)")
+		}
+	}
+	
+	func sendCommandV2(
+		cmd: String,
+		value: Any = 0
+	) {
+		// CMD to Numerical Value Mapping
+		let cmdMap: [String: Int] = [
+			"setTarget": 0,
+			"setTargetSelector": 0,
+			"toggleUnit": 1,
+			"toggleBubbles": 2,
+			"toggleHeater": 3,
+			"togglePump": 4,
+			"restartEsp": 6,
+			"resetTotals": 8,
+			"resetTimerChlorine": 9,
+			"resetTimerReplaceFilter": 10,
+			"toggleHydroJets": 11,
+			"setBrightness": 12,
+			"setBrightnessSelector": 12,
+			"setBeep": 13,
+			"setAmbientF": 14,
+			"setAmbient": 15,
+			"setAmbientSelector": 15,
+			"setAmbientC": 15,
+			"resetDaily": 16,
+			"toggleGodmode": 17,
+			"setFullpower": 18,
+			"printText": 19,
+			"setReady": 20,
+			"setR": 21,
+			"resetTimerRinseFilter": 22,
+			"resetTimerCleanFilter": 23
+		]
+		
+		// Check if command is valid
+		guard let mappedCmd = cmdMap[cmd] else {
+			print("ERROR: Invalid Command '\(cmd)'.")
+			return
+		}
+		
+		// Ensure WebSocket is connected
+		guard connectionMonitor.isConnected, let webSocketTask else {
+			print("ERROR: Cannot send command - WebSocket not connected")
+			return
+		}
+		
+		// Create command object
+		let commandObj: [String: Any] = [
+			"CMD": mappedCmd,
+			"VALUE": value,
+			"XTIME": Int(Date().timeIntervalSince1970),
+			"INTERVAL": 0,
+			"TXT": ""
+		]
+		
+		// Convert Command Object to JSON and send
+		do {
+			let jsonData = try JSONSerialization.data(withJSONObject: commandObj, options: [])
+			
+			guard let jsonString = String(data: jsonData, encoding: .utf8) else {
+				print("ERROR: Failed to convert JSON data to string")
+				return
+			}
+			
+			let message = URLSessionWebSocketTask.Message.string(jsonString)
+			webSocketTask.send(message) { error in
+				if let error {
+					print("ERROR: WebSocket send error: \(error.localizedDescription)")
+				} else {
+					print("Sent command '\(cmd)': \(jsonString)")
+				}
+			}
+		} catch {
+			print("ERROR: JSON encoding error: \(error.localizedDescription)")
 		}
 	}
 }

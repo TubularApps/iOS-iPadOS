@@ -20,7 +20,7 @@ struct SignalStrengthButton: View {
 	
     var body: some View {
 		Button {
-			contentManager.refreshConnection()
+			contentManager.attemptReconnectionV2()
 		} label: {
 			Image(systemName: signalStrength.icon, variableValue: signalStrength.variable)
 				.animation(.easeInOut(duration: 0.3), value: signalStrength.variable)

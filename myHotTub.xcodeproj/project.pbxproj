@@ -7,12 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		650884802E5F74A900CE66E0 /* WhatsNewKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6508847F2E5F74A900CE66E0 /* WhatsNewKit */; };
 		6543B0F62E47DACB006F356C /* LiteSlider in Frameworks */ = {isa = PBXBuildFile; productRef = 6543B0F52E47DACB006F356C /* LiteSlider */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		65DE54AB2F52407A00BDBE81 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 654B2C622E3E743C00C8C717 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 654B2C692E3E743C00C8C717;
+			remoteInfo = myHotTub;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		654B2C6A2E3E743C00C8C717 /* myHotTub.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = myHotTub.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		65DE54A72F52407A00BDBE81 /* Tubular Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tubular Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -34,6 +44,11 @@
 			path = myHotTub;
 			sourceTree = "<group>";
 		};
+		65DE54A82F52407A00BDBE81 /* Tubular Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Tubular Tests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,8 +56,14 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				650884802E5F74A900CE66E0 /* WhatsNewKit in Frameworks */,
 				6543B0F62E47DACB006F356C /* LiteSlider in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65DE54A42F52407A00BDBE81 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -53,6 +74,7 @@
 			isa = PBXGroup;
 			children = (
 				654B2C6C2E3E743C00C8C717 /* myHotTub */,
+				65DE54A82F52407A00BDBE81 /* Tubular Tests */,
 				654B2C6B2E3E743C00C8C717 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -61,6 +83,7 @@
 			isa = PBXGroup;
 			children = (
 				654B2C6A2E3E743C00C8C717 /* myHotTub.app */,
+				65DE54A72F52407A00BDBE81 /* Tubular Tests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -86,11 +109,33 @@
 			name = myHotTub;
 			packageProductDependencies = (
 				6543B0F52E47DACB006F356C /* LiteSlider */,
-				6508847F2E5F74A900CE66E0 /* WhatsNewKit */,
 			);
 			productName = myHotTub;
 			productReference = 654B2C6A2E3E743C00C8C717 /* myHotTub.app */;
 			productType = "com.apple.product-type.application";
+		};
+		65DE54A62F52407A00BDBE81 /* Tubular Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 65DE54AF2F52407A00BDBE81 /* Build configuration list for PBXNativeTarget "Tubular Tests" */;
+			buildPhases = (
+				65DE54A32F52407A00BDBE81 /* Sources */,
+				65DE54A42F52407A00BDBE81 /* Frameworks */,
+				65DE54A52F52407A00BDBE81 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				65DE54AC2F52407A00BDBE81 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				65DE54A82F52407A00BDBE81 /* Tubular Tests */,
+			);
+			name = "Tubular Tests";
+			packageProductDependencies = (
+			);
+			productName = "Tubular Tests";
+			productReference = 65DE54A72F52407A00BDBE81 /* Tubular Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -99,11 +144,15 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1640;
-				LastUpgradeCheck = 2600;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					654B2C692E3E743C00C8C717 = {
 						CreatedOnToolsVersion = 16.4;
+					};
+					65DE54A62F52407A00BDBE81 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 654B2C692E3E743C00C8C717;
 					};
 				};
 			};
@@ -123,7 +172,6 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				6543B0F42E47DACB006F356C /* XCRemoteSwiftPackageReference "LiteSlider" */,
-				6508847E2E5F74A900CE66E0 /* XCRemoteSwiftPackageReference "WhatsNewKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 654B2C6B2E3E743C00C8C717 /* Products */;
@@ -131,12 +179,20 @@
 			projectRoot = "";
 			targets = (
 				654B2C692E3E743C00C8C717 /* myHotTub */,
+				65DE54A62F52407A00BDBE81 /* Tubular Tests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		654B2C682E3E743C00C8C717 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		65DE54A52F52407A00BDBE81 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -153,7 +209,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		65DE54A32F52407A00BDBE81 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		65DE54AC2F52407A00BDBE81 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 654B2C692E3E743C00C8C717 /* myHotTub */;
+			targetProxy = 65DE54AB2F52407A00BDBE81 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		654B2C732E3E743E00C8C717 /* Debug */ = {
@@ -161,6 +232,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -209,7 +281,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -229,6 +301,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -271,7 +344,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.6;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -295,7 +368,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = myHotTub/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = myHotTub;
+				INFOPLIST_KEY_CFBundleDisplayName = Tubular;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "This app connects to your Hot Tub's ESP8266 module on your local network to allow you to control and monitor your Hot Tub.";
@@ -304,7 +377,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -333,7 +406,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = myHotTub/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = myHotTub;
+				INFOPLIST_KEY_CFBundleDisplayName = Tubular;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "This app connects to your Hot Tub's ESP8266 module on your local network to allow you to control and monitor your Hot Tub.";
@@ -342,7 +415,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -357,6 +430,60 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		65DE54AD2F52407A00BDBE81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = TWARW385CR;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "myHotTub.Tubular-Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/myHotTub.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/myHotTub";
+				XROS_DEPLOYMENT_TARGET = 26.2;
+			};
+			name = Debug;
+		};
+		65DE54AE2F52407A00BDBE81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = TWARW385CR;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MACOSX_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "myHotTub.Tubular-Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx xros xrsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/myHotTub.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/myHotTub";
+				XROS_DEPLOYMENT_TARGET = 26.2;
 			};
 			name = Release;
 		};
@@ -381,17 +508,18 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		65DE54AF2F52407A00BDBE81 /* Build configuration list for PBXNativeTarget "Tubular Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65DE54AD2F52407A00BDBE81 /* Debug */,
+				65DE54AE2F52407A00BDBE81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		6508847E2E5F74A900CE66E0 /* XCRemoteSwiftPackageReference "WhatsNewKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SvenTiigi/WhatsNewKit.git";
-			requirement = {
-				kind = exactVersion;
-				version = 2.2.1;
-			};
-		};
 		6543B0F42E47DACB006F356C /* XCRemoteSwiftPackageReference "LiteSlider" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SylvainRX/LiteSlider.git";
@@ -403,11 +531,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		6508847F2E5F74A900CE66E0 /* WhatsNewKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 6508847E2E5F74A900CE66E0 /* XCRemoteSwiftPackageReference "WhatsNewKit" */;
-			productName = WhatsNewKit;
-		};
 		6543B0F52E47DACB006F356C /* LiteSlider */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 6543B0F42E47DACB006F356C /* XCRemoteSwiftPackageReference "LiteSlider" */;

@@ -118,7 +118,7 @@ class ScheduleManager {
 	var isDeletingLegacy: Bool     = false
 	var deletionProgress: Int      = 0
 	
-	#if DEBUG_BUILD
+	#if !DEBUG_BUILD
 	private let baseUrl = "http://layzspa-test.local"
 	#else
 	private let baseUrl = "http://layzspa.local"

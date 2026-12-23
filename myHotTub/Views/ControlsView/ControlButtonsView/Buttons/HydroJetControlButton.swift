@@ -18,7 +18,7 @@ struct HydroJetControlButton: View {
 	
     var body: some View {
 		Button {
-			contentManager.sendCommand(webSocketTask: contentManager.webSocketTask, cmd: "toggleHydroJets", value: hydroJetsState.toggle)
+			contentManager.sendCommandV1(webSocketTask: contentManager.webSocketTask, cmd: "toggleHydroJets", value: hydroJetsState.toggle)
 		} label: {
 			RoundedRectangle(cornerRadius: 15)
 				.aspectRatio(1, contentMode: .fit)

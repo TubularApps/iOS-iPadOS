@@ -6,44 +6,36 @@ struct AppearanceView: View {
 	
 	@Environment(ContentManager.self) var contentManager
 	
-	var availableUnits: [String] = ["Fahrenheit", "Celsius"]
-	
-	var selectedUnit: String {
-		guard contentManager.connectionMonitor.isConnected else {
-			return ""
-		}
-		
-		switch contentManager.states.unt {
-		case 0: return "Fahrenheit"
-		case 1: return "Celsius"
-		default: return "Fahrenheit"
-		}
-	}
-	
 	var body: some View {
 		NavigationStack {
 			List {
 				Section {
 					Picker("Appearance", selection: $appearanceMode) {
-						ForEach (AppearanceMode.allCases) { mode in
-							Text(mode.rawValue).tag(mode)
+						ForEach(AppearanceMode.allCases) { mode in
+							switch mode {
+							case .system:
+								Text("System").tag(mode)
+							case .light:
+								Text("Light").tag(mode)
+							case .dark:
+								Text("Dark").tag(mode)
+							}
 						}
 					}
 					.pickerStyle(.menu)
-					
+
 					Picker("Temperature Unit", selection: Binding(
 						get: { contentManager.states.unt ?? 0 },
 						set: { newValue in
-							contentManager.sendCommand(
+							contentManager.sendCommandV1(
 								webSocketTask: contentManager.webSocketTask,
 								cmd: "toggleUnit",
 								value: newValue
 							)
 						}
 					)) {
-						ForEach(0..<availableUnits.count, id: \.self) { index in
-							Text(availableUnits[index]).tag(index)
-						}
+						Text("Fahrenheit").tag(0)
+						Text("Celsius").tag(1)
 					}
 					.pickerStyle(.menu)
 				}

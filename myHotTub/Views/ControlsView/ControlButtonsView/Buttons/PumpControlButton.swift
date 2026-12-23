@@ -18,7 +18,7 @@ struct PumpControlButton: View {
 	
     var body: some View {
 		Button {
-			contentManager.sendCommand(webSocketTask: contentManager.webSocketTask, cmd: "togglePump", value: pumpState.toggle)
+			contentManager.sendCommandV1(webSocketTask: contentManager.webSocketTask, cmd: "togglePump", value: pumpState.toggle)
 		} label: {
 			RoundedRectangle(cornerRadius: 15)
 				.aspectRatio(2.1, contentMode: .fit)

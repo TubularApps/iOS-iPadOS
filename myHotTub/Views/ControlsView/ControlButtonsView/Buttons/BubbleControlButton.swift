@@ -18,7 +18,7 @@ struct BubbleControlButton: View {
 	
     var body: some View {
 		Button {
-			contentManager.sendCommand(webSocketTask: contentManager.webSocketTask, cmd: "toggleBubbles", value: bubblesState.toggle)
+			contentManager.sendCommandV1(webSocketTask: contentManager.webSocketTask, cmd: "toggleBubbles", value: bubblesState.toggle)
 		} label: {
 			RoundedRectangle(cornerRadius: 15)
 				.aspectRatio(2.1, contentMode: .fit)
